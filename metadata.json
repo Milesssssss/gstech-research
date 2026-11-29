@@ -1,0 +1,8 @@
+{
+  "name": "Gaussian Lab · 3DGS 全链路可视化实验室",
+  "description": "通过交互式等轴测图解与参数沙盒，系统掌握 3D Gaussian Splatting 从多传感器数据采集、相机位姿与初始化深度到可微光栅化与自适应密度控制的完整工程链路。",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,141 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --studio-bg: #F4F1EA;
+    --studio-surface: #FDFCFA;
+    --studio-surface-muted: #EFECE4;
+    --studio-border: #E2DDD2;
+    --studio-ink: #1A1D21;
+    --studio-ink-muted: #5C626B;
+    --studio-accent: #DC5B3E;
+    --studio-accent-soft: #FAE8E2;
+    --studio-cobalt: #2563EB;
+    --studio-teal: #0D9488;
+    --studio-amber: #C67D1A;
+    --studio-code-bg: #1B1F24;
+    --studio-grid-line: rgba(26, 29, 33, 0.065);
+  }
+
+  .dark {
+    --studio-bg: #121519;
+    --studio-surface: #1A1E24;
+    --studio-surface-muted: #22272F;
+    --studio-border: #2D333D;
+    --studio-ink: #F2EFE9;
+    --studio-ink-muted: #9BA3AE;
+    --studio-accent: #EB7154;
+    --studio-accent-soft: rgba(235, 113, 84, 0.16);
+    --studio-cobalt: #60A5FA;
+    --studio-teal: #2DD4BF;
+    --studio-amber: #F59E0B;
+    --studio-code-bg: #0E1115;
+    --studio-grid-line: rgba(242, 239, 233, 0.06);
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--studio-bg);
+    color: var(--studio-ink);
+    margin: 0;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Bricolage Grotesque', 'Noto Sans SC', sans-serif;
+    text-wrap: balance;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile architectural isometric grid background for the central diagram stage */
+.iso-stage-bg {
+  background-color: var(--studio-surface);
+  background-image:
+    linear-gradient(30deg, var(--studio-grid-line) 1px, transparent 1px),
+    linear-gradient(150deg, var(--studio-grid-line) 1px, transparent 1px);
+  background-size: 40px 23.094px;
+}
+
+/* Subtle custom scrollbars for 3-column workbench panes */
+.workbench-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.workbench-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.workbench-scroll::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.28);
+  border-radius: 3px;
+}
+.workbench-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.45);
+}
+
+/* Smooth kinetic motion utilities for live 3DGS diagrams */
+@keyframes dash-flow {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes dash-flow-reverse {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 32;
+  }
+}
+
+@keyframes pulse-halo {
+  0%, 100% {
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.anim-flow {
+  stroke-dasharray: 8 6;
+  animation: dash-flow 1.15s linear infinite;
+}
+
+.anim-flow-slow {
+  stroke-dasharray: 6 6;
+  animation: dash-flow 2.1s linear infinite;
+}
+
+.anim-flow-reverse {
+  stroke-dasharray: 8 6;
+  animation: dash-flow-reverse 1.15s linear infinite;
+}
+
+.anim-pulse-halo {
+  animation: pulse-halo 1.8s ease-in-out infinite;
+}
+
+.stage-morph {
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
